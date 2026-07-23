@@ -4,6 +4,27 @@ A [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code) that ancho
 
 The book becomes part of the program that writes programs — a read–map–fetch–apply loop, not a quote dump.
 
+## Install from a prompt
+
+Copy everything inside the block below and paste it into Claude Code. It clones this repo into your skills directory and smoke-tests the section fetcher — no manual steps.
+
+```text
+Set up the /sicp skill for Claude Code. Do every step yourself in the shell; do not tell me what to run.
+
+Repo: https://github.com/cdiak/slash-sicp
+Install dir: ~/.claude/skills/sicp
+
+Steps:
+1. If ~/.claude/skills/sicp is already a clone of this repo, pull latest. If it exists but is something else, move it to ~/.claude/skills/sicp.bak first. Otherwise git clone into that path.
+2. chmod +x ~/.claude/skills/sicp/scripts/fetch-section.sh
+3. Smoke test: run ~/.claude/skills/sicp/scripts/fetch-section.sh 1.1.4 and confirm it prints section text (needs curl, python3, and network).
+4. Report: install path, whether the fetch worked, and that /sicp will be available in new sessions.
+
+If the smoke test fails, diagnose and fix before reporting done.
+```
+
+After it finishes, run `/sicp <task>` in a fresh session.
+
 ## How it works
 
 On each invocation the skill runs a mandatory loop:
@@ -17,7 +38,7 @@ On each invocation the skill runs a mandatory loop:
 
 You can also pin sections yourself: `/sicp 3.1.3 fix playback state bug`.
 
-## Install
+## Manual install
 
 Copy (or clone) this repo into your Claude Code skills directory:
 
