@@ -56,6 +56,7 @@ Then invoke it in any session with `/sicp <task>`, or let Claude trigger it auto
 | `references/task-index.md` | Anchor-first index: engineering tasks and triggers for every section |
 | `references/toc.json` | Machine-readable TOC (ids, urls, parents) |
 | `scripts/fetch-section.sh` | Fetch one section as plain text |
+| `scripts/section_text.py` | Cut one section, and the footnotes it cites, out of its page |
 | `scripts/generate-references.py` | Regenerate the TOC and task index from the upstream edition |
 
 ## Regenerating references
